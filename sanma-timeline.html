@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>さんま 活動年表</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; background: #FAF7F2; color: #333; min-height: 100vh; padding: 1.5rem; }
+h1 { font-size: 22px; font-weight: 500; color: #4A7C59; margin-bottom: 1.5rem; }
+.wrap { display: flex; gap: 20px; min-height: 560px; }
+.left { width: 210px; flex-shrink: 0; position: relative; }
+.vline { position: absolute; left: 70px; top: 16px; bottom: 16px; width: 2px; background: #D0D0C8; }
+.year-item { position: relative; padding: 10px 8px 10px 88px; cursor: pointer; border-radius: 8px; transition: background 0.15s; margin-bottom: 2px; }
+.year-item:hover { background: #EBF5EC; }
+.year-item.active { background: #EBF5EC; }
+.y-dot { position: absolute; left: 64px; top: 14px; width: 14px; height: 14px; border-radius: 50%; background: #C0C0B8; z-index: 1; transition: background 0.2s, transform 0.2s; }
+.year-item.active .y-dot, .year-item:hover .y-dot { background: #4A7C59; transform: scale(1.2); }
+.year-item.goal .y-dot { background: #E67E22; }
+.year-item.goal:hover .y-dot, .year-item.goal.active .y-dot { background: #E67E22; }
+.y-num { font-size: 15px; font-weight: 500; color: #888; transition: color 0.2s; }
+.year-item.active .y-num { color: #4A7C59; }
+.year-item.goal .y-num { color: #E67E22; }
+.y-topics { margin-top: 3px; }
+.y-topic { font-size: 10px; color: #AAA; line-height: 1.5; }
+.year-item.active .y-topic { color: #2D6A4F; }
+
+.right { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+.growth-bar { background: #4A7C59; border-radius: 12px; padding: 14px 16px; }
+.growth-title { font-size: 12px; font-weight: 500; color: #C8E6C9; margin-bottom: 8px; }
+.growth-items { display: flex; gap: 10px; }
+.growth-item { flex: 1; background: rgba(255,255,255,0.12); border-radius: 8px; padding: 8px 10px; }
+.growth-icon { font-size: 14px; margin-bottom: 3px; }
+.growth-label { font-size: 11px; font-weight: 500; color: #FFF; line-height: 1.3; }
+.growth-desc { font-size: 10px; color: #A5D6A7; margin-top: 3px; line-height: 1.4; }
+
+.empty-state { display: flex; align-items: center; justify-content: center; height: 300px; border: 1px solid #E0DDD6; border-radius: 12px; color: #AAA; font-size: 14px; flex-direction: column; gap: 8px; background: #FFF; }
+
+.detail-panel { display: flex; flex-direction: column; gap: 10px; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.detail-year-row { display: flex; align-items: baseline; gap: 10px; }
+.detail-year { font-size: 32px; font-weight: 500; color: #4A7C59; }
+.detail-year.goal { color: #E67E22; }
+.era-pill { font-size: 11px; background: #EBF5EC; color: #2D6A4F; border-radius: 20px; padding: 2px 10px; }
+.goal-pill { font-size: 11px; background: #FAEEDA; color: #854F0B; border-radius: 20px; padding: 2px 10px; }
+.tags-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-size: 10px; padding: 2px 8px; border-radius: 20px; }
+.tag-new { background: #E6F1FB; color: #185FA5; }
+.tag-continue { background: #EBF5EC; color: #2D6A4F; }
+.tag-stop { background: #FCEBEB; color: #A32D2D; }
+.tag-goal { background: #FAEEDA; color: #854F0B; }
+
+.section-card { background: #FFF; border: 1px solid #E0DDD6; border-radius: 12px; padding: 12px 14px; }
+.section-title { font-size: 12px; font-weight: 500; color: #666; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.section-title-bar { width: 3px; height: 12px; background: #4A7C59; border-radius: 2px; flex-shrink: 0; }
+.schedule-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.schedule-item { display: flex; gap: 8px; font-size: 13px; color: #333; align-items: flex-start; line-height: 1.5; }
+.s-dot { width: 5px; height: 5px; border-radius: 50%; background: #4A7C59; flex-shrink: 0; margin-top: 7px; }
+.placeholder-text { font-size: 12px; color: #AAA; font-style: italic; }
+
+.members-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.member-group { background: #F5F5F0; border-radius: 6px; padding: 8px 10px; }
+.member-grade { font-size: 11px; font-weight: 500; color: #666; }
+
+.note-text { font-size: 11px; color: #AAA; border-top: 1px solid #E0DDD6; padding-top: 6px; margin-top: 2px; }
+
+@media (max-width: 600px) {
+  .wrap { flex-direction: column; }
+  .left { width: 100%; }
+  .vline { display: none; }
+  .year-item { padding-left: 12px; }
+  .y-dot { display: none; }
+  .growth-items { flex-direction: column; }
+  .members-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<h1>さんま 活動年表</h1>
+<div class="wrap">
+  <div class="left">
+    <div class="vline"></div>
+    <div id="years-list"></div>
+  </div>
+  <div class="right" id="right-panel">
+    <div class="growth-bar">
+      <div class="growth-title">団体の成長</div>
+      <div class="growth-items">
+        <div class="growth-item">
+          <div class="growth-icon">👦</div>
+          <div class="growth-label">担い手の拡大</div>
+          <div class="growth-desc">高校生→中学生へ。子どもが参加者から運営者へ</div>
+        </div>
+        <div class="growth-item">
+          <div class="growth-icon">🌏</div>
+          <div class="growth-label">地域との接点の広がり</div>
+          <div class="growth-desc">夏まつり・町外交流・光明寺・食改さんと連携</div>
+        </div>
+        <div class="growth-item">
+          <div class="growth-icon">📅</div>
+          <div class="growth-label">日常の居場所づくり、6年目へ</div>
+          <div class="growth-desc">2021年スタート。ケの日にも！が2026年の目標</div>
+        </div>
+      </div>
+    </div>
+    <div id="detail-area">
+      <div class="empty-state">
+        <div style="font-size:22px;color:#4A7C59;">←</div>
+        <div>年をクリックすると詳細が表示されます</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const data = [
+  {
+    year: "2020", era: "まさみつ時代",
+    topics: ["大型企画（夏・冬）", "高校生ボランティア開始"],
+    schedule: null,
+    juniorGrades: ["1年生", "2年生", "3年生"],
+    seniorGrades: ["1年生", "2年生", "3年生"],
+    tags: [{ label: "高校生ボランティア 開始", type: "new" }]
+  },
+  {
+    year: "2021", era: "まさみつ時代",
+    topics: ["中学生・小6企画スタート", "ハロウィンパレード開始", "夏まつり主催"],
+    schedule: null,
+    juniorGrades: ["1年生", "2年生", "3年生"],
+    seniorGrades: ["1年生", "2年生", "3年生"],
+    tags: [{ label: "中学生企画 開始", type: "new" }, { label: "ハロウィン 開始", type: "new" }]
+  },
+  {
+    year: "2022", era: "しんご時代",
+    topics: ["町外交流企画（※年度確認中）"],
+    schedule: null,
+    juniorGrades: ["1年生", "2年生", "3年生"],
+    seniorGrades: ["1年生", "2年生", "3年生"],
+    tags: [{ label: "町外交流 ※確認中", type: "new" }],
+    note: "町外交流企画の年度はメンバー内で確認中です"
+  },
+  {
+    year: "2023", era: "しんご時代",
+    topics: ["夏まつり出店スタート"],
+    schedule: null,
+    juniorGrades: ["1年生", "2年生", "3年生"],
+    seniorGrades: ["1年生", "2年生", "3年生"],
+    tags: [{ label: "夏まつり出店 開始", type: "new" }, { label: "ハロウィン 継続", type: "continue" }]
+  },
+  {
+    year: "2024", era: "しんご時代",
+    topics: ["光明寺コラボ（夏）", "食改さん謝金出し"],
+    schedule: null,
+    juniorGrades: ["1年生", "2年生", "3年生"],
+    seniorGrades: ["1年生", "2年生", "3年生"],
+    tags: [{ label: "光明寺 コラボ", type: "new" }, { label: "食改さん連携", type: "new" }]
+  },
+  {
+    year: "2025", era: "しんご時代",
+    topics: ["中学生メンバー増", "灯籠流し出店", "ハロウィン休止"],
+    schedule: null,
+    juniorGrades: ["1年生", "2年生", "3年生"],
+    seniorGrades: ["1年生", "2年生", "3年生"],
+    tags: [{ label: "灯籠流し 新規", type: "new" }, { label: "ハロウィン 休止", type: "stop" }, { label: "中学生 増加", type: "continue" }]
+  },
+  {
+    year: "2026", era: null, isGoal: true,
+    topics: ["地域・大人との関わり強化", "ケの日へ拡大", "ハロウィン再開予定"],
+    schedule: null,
+    juniorGrades: ["1年生", "2年生", "3年生"],
+    seniorGrades: ["1年生", "2年生", "3年生"],
+    tags: [{ label: "ハロウィン 再開予定", type: "goal" }, { label: "大人との協働", type: "goal" }, { label: "ケの日へ 拡大", type: "goal" }]
+  }
+];
+
+const yearsList = document.getElementById("years-list");
+const detailArea = document.getElementById("detail-area");
+
+data.forEach((d, i) => {
+  const item = document.createElement("div");
+  item.className = "year-item" + (d.isGoal ? " goal" : "");
+
+  const dot = document.createElement("div");
+  dot.className = "y-dot";
+  item.appendChild(dot);
+
+  const num = document.createElement("div");
+  num.className = "y-num";
+  num.textContent = d.year;
+  item.appendChild(num);
+
+  const topics = document.createElement("div");
+  topics.className = "y-topics";
+  d.topics.forEach(t => {
+    const p = document.createElement("div");
+    p.className = "y-topic";
+    p.textContent = "・" + t;
+    topics.appendChild(p);
+  });
+  item.appendChild(topics);
+
+  item.addEventListener("click", () => {
+    document.querySelectorAll(".year-item").forEach(el => el.classList.remove("active"));
+    item.classList.add("active");
+    showDetail(d);
+  });
+
+  yearsList.appendChild(item);
+});
+
+function showDetail(d) {
+  detailArea.innerHTML = "";
+  const panel = document.createElement("div");
+  panel.className = "detail-panel";
+
+  const yearRow = document.createElement("div");
+  yearRow.className = "detail-year-row";
+  const yearEl = document.createElement("div");
+  yearEl.className = "detail-year" + (d.isGoal ? " goal" : "");
+  yearEl.textContent = d.year;
+  yearRow.appendChild(yearEl);
+  if (d.era) {
+    const pill = document.createElement("span");
+    pill.className = "era-pill";
+    pill.textContent = d.era;
+    yearRow.appendChild(pill);
+  }
+  if (d.isGoal) {
+    const pill = document.createElement("span");
+    pill.className = "goal-pill";
+    pill.textContent = "目標";
+    yearRow.appendChild(pill);
+  }
+  panel.appendChild(yearRow);
+
+  const tagsRow = document.createElement("div");
+  tagsRow.className = "tags-row";
+  d.tags.forEach(t => {
+    const tag = document.createElement("span");
+    tag.className = "tag tag-" + t.type;
+    tag.textContent = t.label;
+    tagsRow.appendChild(tag);
+  });
+  panel.appendChild(tagsRow);
+
+  const schedCard = document.createElement("div");
+  schedCard.className = "section-card";
+  schedCard.innerHTML = '<div class="section-title"><div class="section-title-bar"></div>年間スケジュール</div>';
+  if (d.schedule && d.schedule.length > 0) {
+    const ul = document.createElement("ul");
+    ul.className = "schedule-list";
+    d.schedule.forEach(s => {
+      const li = document.createElement("li");
+      li.className = "schedule-item";
+      li.innerHTML = '<div class="s-dot"></div><span>' + s + '</span>';
+      ul.appendChild(li);
+    });
+    schedCard.appendChild(ul);
+  } else {
+    const p = document.createElement("p");
+    p.className = "placeholder-text";
+    p.textContent = "データ追加予定";
+    schedCard.appendChild(p);
+  }
+  panel.appendChild(schedCard);
+
+  const jrCard = document.createElement("div");
+  jrCard.className = "section-card";
+  jrCard.innerHTML = '<div class="section-title"><div class="section-title-bar"></div>中学生メンバー</div>';
+  const jrGrid = document.createElement("div");
+  jrGrid.className = "members-grid";
+  d.juniorGrades.forEach(g => {
+    const grp = document.createElement("div");
+    grp.className = "member-group";
+    grp.innerHTML = '<div class="member-grade">' + g + '</div>';
+    jrGrid.appendChild(grp);
+  });
+  jrCard.appendChild(jrGrid);
+  panel.appendChild(jrCard);
+
+  const srCard = document.createElement("div");
+  srCard.className = "section-card";
+  srCard.innerHTML = '<div class="section-title"><div class="section-title-bar"></div>高校生メンバー</div>';
+  const srGrid = document.createElement("div");
+  srGrid.className = "members-grid";
+  d.seniorGrades.forEach(g => {
+    const grp = document.createElement("div");
+    grp.className = "member-group";
+    grp.innerHTML = '<div class="member-grade">' + g + '</div>';
+    srGrid.appendChild(grp);
+  });
+  srCard.appendChild(srGrid);
+  panel.appendChild(srCard);
+
+  if (d.note) {
+    const note = document.createElement("p");
+    note.className = "note-text";
+    note.textContent = "※ " + d.note;
+    panel.appendChild(note);
+  }
+
+  detailArea.appendChild(panel);
+}
+</script>
+</body>
+</html>
