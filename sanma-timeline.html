@@ -8,35 +8,36 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; background: #FAF7F2; color: #333; min-height: 100vh; padding: 1.5rem; }
 h1 { font-size: 22px; font-weight: 500; color: #4A7C59; margin-bottom: 1.5rem; }
-.wrap { display: flex; gap: 20px; min-height: 560px; }
-.left { width: 210px; flex-shrink: 0; position: relative; }
-.vline { position: absolute; left: 70px; top: 16px; bottom: 16px; width: 2px; background: #D0D0C8; }
-.year-item { position: relative; padding: 10px 8px 10px 88px; cursor: pointer; border-radius: 8px; transition: background 0.15s; margin-bottom: 2px; }
+
+/* トピックバナー */
+.topic-banner { background: #4A7C59; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; min-height: 72px; display: flex; align-items: center; }
+.topic-banner-inner { width: 100%; }
+.topic-banner-year { font-size: 13px; color: #A5D6A7; margin-bottom: 4px; }
+.topic-banner-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.topic-chip { font-size: 12px; background: rgba(255,255,255,0.15); color: #FFF; border-radius: 20px; padding: 3px 10px; }
+.topic-banner-empty { font-size: 13px; color: #A5D6A7; }
+
+/* デスクトップレイアウト */
+.wrap { display: flex; gap: 20px; }
+.left { width: 280px; flex-shrink: 0; position: relative; }
+.vline { position: absolute; left: 80px; top: 16px; bottom: 16px; width: 2px; background: #D0D0C8; }
+.year-item { position: relative; padding: 10px 8px 10px 100px; cursor: pointer; border-radius: 8px; transition: background 0.15s; margin-bottom: 2px; }
 .year-item:hover { background: #EBF5EC; }
 .year-item.active { background: #EBF5EC; }
-.y-dot { position: absolute; left: 64px; top: 14px; width: 14px; height: 14px; border-radius: 50%; background: #C0C0B8; z-index: 1; transition: background 0.2s, transform 0.2s; }
+.y-dot { position: absolute; left: 73px; top: 14px; width: 14px; height: 14px; border-radius: 50%; background: #C0C0B8; z-index: 1; transition: background 0.2s, transform 0.2s; }
 .year-item.active .y-dot, .year-item:hover .y-dot { background: #4A7C59; transform: scale(1.2); }
 .year-item.goal .y-dot { background: #E67E22; }
-.year-item.goal:hover .y-dot, .year-item.goal.active .y-dot { background: #E67E22; }
-.y-num { font-size: 15px; font-weight: 500; color: #888; transition: color 0.2s; }
+.year-item.goal:hover .y-dot, .year-item.goal.active .y-dot { background: #E67E22; transform: scale(1.2); }
+.y-num { font-size: 17px; font-weight: 500; color: #888; transition: color 0.2s; }
 .year-item.active .y-num { color: #4A7C59; }
 .year-item.goal .y-num { color: #E67E22; }
 .y-topics { margin-top: 3px; }
-.y-topic { font-size: 10px; color: #AAA; line-height: 1.5; }
+.y-topic { font-size: 11px; color: #AAA; line-height: 1.5; }
 .year-item.active .y-topic { color: #2D6A4F; }
 
-.right { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.right { flex: 1; display: flex; flex-direction: column; gap: 10px; }
 
-.growth-bar { background: #4A7C59; border-radius: 12px; padding: 14px 16px; }
-.growth-title { font-size: 12px; font-weight: 500; color: #C8E6C9; margin-bottom: 8px; }
-.growth-items { display: flex; gap: 10px; }
-.growth-item { flex: 1; background: rgba(255,255,255,0.12); border-radius: 8px; padding: 8px 10px; }
-.growth-icon { font-size: 14px; margin-bottom: 3px; }
-.growth-label { font-size: 11px; font-weight: 500; color: #FFF; line-height: 1.3; }
-.growth-desc { font-size: 10px; color: #A5D6A7; margin-top: 3px; line-height: 1.4; }
-
-.empty-state { display: flex; align-items: center; justify-content: center; height: 300px; border: 1px solid #E0DDD6; border-radius: 12px; color: #AAA; font-size: 14px; flex-direction: column; gap: 8px; background: #FFF; }
-
+/* 詳細パネル共通 */
 .detail-panel { display: flex; flex-direction: column; gap: 10px; animation: fadeIn 0.2s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 .detail-year-row { display: flex; align-items: baseline; gap: 10px; }
@@ -50,7 +51,6 @@ h1 { font-size: 22px; font-weight: 500; color: #4A7C59; margin-bottom: 1.5rem; }
 .tag-continue { background: #EBF5EC; color: #2D6A4F; }
 .tag-stop { background: #FCEBEB; color: #A32D2D; }
 .tag-goal { background: #FAEEDA; color: #854F0B; }
-
 .section-card { background: #FFF; border: 1px solid #E0DDD6; border-radius: 12px; padding: 12px 14px; }
 .section-title { font-size: 12px; font-weight: 500; color: #666; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
 .section-title-bar { width: 3px; height: 12px; background: #4A7C59; border-radius: 2px; flex-shrink: 0; }
@@ -58,57 +58,57 @@ h1 { font-size: 22px; font-weight: 500; color: #4A7C59; margin-bottom: 1.5rem; }
 .schedule-item { display: flex; gap: 8px; font-size: 13px; color: #333; align-items: flex-start; line-height: 1.5; }
 .s-dot { width: 5px; height: 5px; border-radius: 50%; background: #4A7C59; flex-shrink: 0; margin-top: 7px; }
 .placeholder-text { font-size: 12px; color: #AAA; font-style: italic; }
-
 .members-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .member-group { background: #F5F5F0; border-radius: 6px; padding: 8px 10px; }
 .member-grade { font-size: 11px; font-weight: 500; color: #666; }
+.note-text { font-size: 11px; color: #AAA; border-top: 1px solid #E0DDD6; padding-top: 6px; }
 
-.note-text { font-size: 11px; color: #AAA; border-top: 1px solid #E0DDD6; padding-top: 6px; margin-top: 2px; }
+.empty-state { display: flex; align-items: center; justify-content: center; height: 260px; border: 1px solid #E0DDD6; border-radius: 12px; color: #AAA; font-size: 14px; flex-direction: column; gap: 8px; background: #FFF; }
 
+/* スマホ：トグルレイアウト */
 @media (max-width: 600px) {
-  .wrap { flex-direction: column; }
+  body { padding: 1rem; }
+  .wrap { display: block; }
   .left { width: 100%; }
   .vline { display: none; }
-  .year-item { padding-left: 12px; }
+  .right { display: none; }
+
+  .year-item { padding: 12px 12px 12px 12px; border: 1px solid #E0DDD6; background: #FFF; margin-bottom: 6px; border-radius: 10px; }
+  .year-item.active { background: #EBF5EC; border-color: #4A7C59; }
+  .year-item.goal { border-color: #E67E22; }
+  .year-item.goal.active { background: #FFF3E0; }
   .y-dot { display: none; }
-  .growth-items { flex-direction: column; }
+  .y-num { font-size: 16px; }
+
+  .year-toggle-arrow { float: right; font-size: 14px; color: #AAA; transition: transform 0.2s; display: inline-block; }
+  .year-item.active .year-toggle-arrow { transform: rotate(180deg); color: #4A7C59; }
+
+  .mobile-detail { display: none; margin-top: 10px; border-top: 1px solid #C8E6C9; padding-top: 10px; }
+  .year-item.active .mobile-detail { display: flex; flex-direction: column; gap: 8px; }
+
   .members-grid { grid-template-columns: 1fr 1fr; }
+  .topic-banner { display: none; }
 }
 </style>
 </head>
 <body>
 <h1>さんま 活動年表</h1>
+
+<div class="topic-banner" id="topic-banner">
+  <div class="topic-banner-inner">
+    <div class="topic-banner-empty">← 年をクリックするとトピックが表示されます</div>
+  </div>
+</div>
+
 <div class="wrap">
   <div class="left">
     <div class="vline"></div>
     <div id="years-list"></div>
   </div>
   <div class="right" id="right-panel">
-    <div class="growth-bar">
-      <div class="growth-title">団体の成長</div>
-      <div class="growth-items">
-        <div class="growth-item">
-          <div class="growth-icon">👦</div>
-          <div class="growth-label">担い手の拡大</div>
-          <div class="growth-desc">高校生→中学生へ。子どもが参加者から運営者へ</div>
-        </div>
-        <div class="growth-item">
-          <div class="growth-icon">🌏</div>
-          <div class="growth-label">地域との接点の広がり</div>
-          <div class="growth-desc">夏まつり・町外交流・光明寺・食改さんと連携</div>
-        </div>
-        <div class="growth-item">
-          <div class="growth-icon">📅</div>
-          <div class="growth-label">日常の居場所づくり、6年目へ</div>
-          <div class="growth-desc">2021年スタート。ケの日にも！が2026年の目標</div>
-        </div>
-      </div>
-    </div>
-    <div id="detail-area">
-      <div class="empty-state">
-        <div style="font-size:22px;color:#4A7C59;">←</div>
-        <div>年をクリックすると詳細が表示されます</div>
-      </div>
+    <div class="empty-state">
+      <div style="font-size:22px;color:#4A7C59;">←</div>
+      <div>年をクリックすると詳細が表示されます</div>
     </div>
   </div>
 </div>
@@ -118,7 +118,9 @@ const data = [
   {
     year: "2020", era: "まさみつ時代",
     topics: ["大型企画（夏・冬）", "高校生ボランティア開始"],
-    schedule: null,
+    schedule: [
+      "夏：夏の喜多屋ウィーク（5日間）"
+    ],
     juniorGrades: ["1年生", "2年生", "3年生"],
     seniorGrades: ["1年生", "2年生", "3年生"],
     tags: [{ label: "高校生ボランティア 開始", type: "new" }]
@@ -126,7 +128,15 @@ const data = [
   {
     year: "2021", era: "まさみつ時代",
     topics: ["中学生・小6企画スタート", "ハロウィンパレード開始", "夏まつり主催"],
-    schedule: null,
+    schedule: [
+      "3月：子ども会議告知",
+      "6月：中学生小学生（複数回）",
+      "7月：大人ボラ説明会、夏のさんまウィーク（Day1〜4）",
+      "8月：ハレノヒ お化け屋敷",
+      "9月：夏祭り振替、中学生活動、全体mtg",
+      "11月：ケの日、出雲",
+      "12月：冬の陣"
+    ],
     juniorGrades: ["1年生", "2年生", "3年生"],
     seniorGrades: ["1年生", "2年生", "3年生"],
     tags: [{ label: "中学生企画 開始", type: "new" }, { label: "ハロウィン 開始", type: "new" }]
@@ -134,7 +144,14 @@ const data = [
   {
     year: "2022", era: "しんご時代",
     topics: ["町外交流企画（※年度確認中）"],
-    schedule: null,
+    schedule: [
+      "6月：勉強の日、まち探検",
+      "7月：鬼ごっこ、水遊び、川本交流会",
+      "8月：夏のさんまウィーク（複数日）",
+      "10月：お菓子配り、雲南出張、すぺちゃ",
+      "11月：ケの日",
+      "12月：ケの日（小学生クリスマス会）、ケの日（中学生クリスマス会）、ブッシュドノエル作る、匹見ツワー"
+    ],
     juniorGrades: ["1年生", "2年生", "3年生"],
     seniorGrades: ["1年生", "2年生", "3年生"],
     tags: [{ label: "町外交流 ※確認中", type: "new" }],
@@ -143,7 +160,15 @@ const data = [
   {
     year: "2023", era: "しんご時代",
     topics: ["夏まつり出店スタート"],
-    schedule: null,
+    schedule: [
+      "3月：中学生ラスト、キャンプ、小五企画プレゼン",
+      "4月：ひきみコラボ",
+      "6月：ケの日（複数回）、グローカルへの呼び込み",
+      "7月：ケの日、戸田コラボ、低学年×グローカル",
+      "8月：高学年×匹見、夏まつり出店（8/15）",
+      "10月：ハロウィン、もルック",
+      "12月：映画の日、クレープ、冬のさんま×招こう会@吉賀"
+    ],
     juniorGrades: ["1年生", "2年生", "3年生"],
     seniorGrades: ["1年生", "2年生", "3年生"],
     tags: [{ label: "夏まつり出店 開始", type: "new" }, { label: "ハロウィン 継続", type: "continue" }]
@@ -151,7 +176,18 @@ const data = [
   {
     year: "2024", era: "しんご時代",
     topics: ["光明寺コラボ（夏）", "食改さん謝金出し"],
-    schedule: null,
+    schedule: [
+      "1月：ケの日",
+      "2月：ケの日",
+      "3月：ケの日（複数回）、パパママご飯会",
+      "6月：ケの日（複数回）",
+      "7月：かき氷、高校生流しそうめん、川流れ",
+      "8月：夏祭り（8/15）、光明寺コラボ",
+      "9月：ケの日（水遊び・気配斬り）",
+      "10月：ハロウィン",
+      "11月：さんまdeさんま",
+      "12月：ケの日（4回）、プログラミング教室"
+    ],
     juniorGrades: ["1年生", "2年生", "3年生"],
     seniorGrades: ["1年生", "2年生", "3年生"],
     tags: [{ label: "光明寺 コラボ", type: "new" }, { label: "食改さん連携", type: "new" }]
@@ -159,7 +195,19 @@ const data = [
   {
     year: "2025", era: "しんご時代",
     topics: ["中学生メンバー増", "灯籠流し出店", "ハロウィン休止"],
-    schedule: null,
+    schedule: [
+      "2月：節分イベント、タコパ、気配斬り",
+      "3月：げんじまき、ホットケーキ、親子deご飯会、ひきみつわー",
+      "4月：キックオフ、小六さんま（日原交流企画）",
+      "5月：街歩きゲーム+ITアイデア出し、中学生mtg、給食でメンバー募集",
+      "6月：ケの日（複数回）、さくら・かえでmtg、光明寺打ち合わせ",
+      "7月：ケの日、ハレの日（高校生流しそうめん）",
+      "8月：ハレの日（複数回）、光明寺コラボ",
+      "9月：作戦会議、ケの日（体育館遊び・スズカステラ）",
+      "10月：ケの日（ボドゲ）",
+      "11月：ケの日（さんまdeさんま・もルック）",
+      "12月：ケの日（宝探し・体育館遊び・クリスマスパーティ）"
+    ],
     juniorGrades: ["1年生", "2年生", "3年生"],
     seniorGrades: ["1年生", "2年生", "3年生"],
     tags: [{ label: "灯籠流し 新規", type: "new" }, { label: "ハロウィン 休止", type: "stop" }, { label: "中学生 増加", type: "continue" }]
@@ -167,7 +215,10 @@ const data = [
   {
     year: "2026", era: null, isGoal: true,
     topics: ["地域・大人との関わり強化", "ケの日へ拡大", "ハロウィン再開予定"],
-    schedule: null,
+    schedule: [
+      "3月：もちパーティー、送別会、ケの日、さくら送別会、小6さんま企画会議",
+      "4月：アルチの回、小六企画（4/3）、津和野中学校説明、キックオフmtg（4/27予定）"
+    ],
     juniorGrades: ["1年生", "2年生", "3年生"],
     seniorGrades: ["1年生", "2年生", "3年生"],
     tags: [{ label: "ハロウィン 再開予定", type: "goal" }, { label: "大人との協働", type: "goal" }, { label: "ケの日へ 拡大", type: "goal" }]
@@ -175,42 +226,10 @@ const data = [
 ];
 
 const yearsList = document.getElementById("years-list");
-const detailArea = document.getElementById("detail-area");
+const rightPanel = document.getElementById("right-panel");
+const topicBanner = document.getElementById("topic-banner");
 
-data.forEach((d, i) => {
-  const item = document.createElement("div");
-  item.className = "year-item" + (d.isGoal ? " goal" : "");
-
-  const dot = document.createElement("div");
-  dot.className = "y-dot";
-  item.appendChild(dot);
-
-  const num = document.createElement("div");
-  num.className = "y-num";
-  num.textContent = d.year;
-  item.appendChild(num);
-
-  const topics = document.createElement("div");
-  topics.className = "y-topics";
-  d.topics.forEach(t => {
-    const p = document.createElement("div");
-    p.className = "y-topic";
-    p.textContent = "・" + t;
-    topics.appendChild(p);
-  });
-  item.appendChild(topics);
-
-  item.addEventListener("click", () => {
-    document.querySelectorAll(".year-item").forEach(el => el.classList.remove("active"));
-    item.classList.add("active");
-    showDetail(d);
-  });
-
-  yearsList.appendChild(item);
-});
-
-function showDetail(d) {
-  detailArea.innerHTML = "";
+function buildDetailHTML(d) {
   const panel = document.createElement("div");
   panel.className = "detail-panel";
 
@@ -300,7 +319,86 @@ function showDetail(d) {
     panel.appendChild(note);
   }
 
-  detailArea.appendChild(panel);
+  return panel;
+}
+
+data.forEach((d, i) => {
+  const item = document.createElement("div");
+  item.className = "year-item" + (d.isGoal ? " goal" : "");
+
+  const dot = document.createElement("div");
+  dot.className = "y-dot";
+  item.appendChild(dot);
+
+  const header = document.createElement("div");
+  header.style.display = "flex";
+  header.style.alignItems = "center";
+  header.style.justifyContent = "space-between";
+
+  const num = document.createElement("div");
+  num.className = "y-num";
+  num.textContent = d.year + (d.era ? "　" : "");
+
+  const arrow = document.createElement("span");
+  arrow.className = "year-toggle-arrow";
+  arrow.textContent = "▼";
+
+  header.appendChild(num);
+  header.appendChild(arrow);
+  item.appendChild(header);
+
+  const topics = document.createElement("div");
+  topics.className = "y-topics";
+  d.topics.forEach(t => {
+    const p = document.createElement("div");
+    p.className = "y-topic";
+    p.textContent = "・" + t;
+    topics.appendChild(p);
+  });
+  item.appendChild(topics);
+
+  // スマホ用インライン詳細
+  const mobileDetail = document.createElement("div");
+  mobileDetail.className = "mobile-detail";
+  mobileDetail.appendChild(buildDetailHTML(d));
+  item.appendChild(mobileDetail);
+
+  item.addEventListener("click", () => {
+    const isMobile = window.innerWidth <= 600;
+    if (isMobile) {
+      const wasActive = item.classList.contains("active");
+      document.querySelectorAll(".year-item").forEach(el => el.classList.remove("active"));
+      if (!wasActive) item.classList.add("active");
+    } else {
+      document.querySelectorAll(".year-item").forEach(el => el.classList.remove("active"));
+      item.classList.add("active");
+      rightPanel.innerHTML = "";
+      rightPanel.appendChild(buildDetailHTML(d));
+      updateBanner(d);
+    }
+  });
+
+  yearsList.appendChild(item);
+});
+
+function updateBanner(d) {
+  topicBanner.innerHTML = "";
+  const inner = document.createElement("div");
+  inner.className = "topic-banner-inner";
+  const yearLabel = document.createElement("div");
+  yearLabel.className = "topic-banner-year";
+  yearLabel.textContent = d.year + (d.era ? "　" + d.era : "") + (d.isGoal ? "　目標" : "");
+  inner.appendChild(yearLabel);
+  const chipRow = document.createElement("div");
+  chipRow.className = "topic-banner-list";
+  d.topics.forEach(t => {
+    const chip = document.createElement("span");
+    chip.className = "topic-chip";
+    chip.textContent = t;
+    chipRow.appendChild(chip);
+  });
+  inner.appendChild(chipRow);
+  topicBanner.appendChild(inner);
 }
 </script>
 </body>
